@@ -3,18 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Feliz Cumpleaños Chiquita ✨</title>
+    <title>Para Maricarmen ✨ Feliz Cumpleaños</title>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-dark: #140f12;
-            --bg-radial: radial-gradient(circle at center, #2d1e24 0%, #120c0f 100%);
-            --accent-gold: #f3c677;
-            --accent-rose: #d98a9c;
-            --card-bg: rgba(35, 24, 29, 0.78);
-            --border-light: rgba(243, 198, 119, 0.25);
-            --text-main: #f9f3f5;
-            --text-muted: #cbbac0;
+            --bg-dark: #160c11;
+            --bg-radial: radial-gradient(circle at center, #3b1925 0%, #140a0e 100%);
+            --accent-gold: #f5c6c6;
+            --accent-rose: #e67e96;
+            --accent-warm: #f3c677;
+            --card-bg: rgba(42, 20, 29, 0.8);
+            --border-light: rgba(230, 126, 150, 0.35);
+            --text-main: #fff5f7;
+            --text-muted: #d8bac4;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -39,22 +40,22 @@
         .music-control {
             position: fixed;
             bottom: 22px; right: 22px; z-index: 100;
-            background: rgba(35, 24, 29, 0.85);
+            background: rgba(42, 20, 29, 0.88);
             border: 1px solid var(--border-light);
             backdrop-filter: blur(8px);
-            padding: 10px 16px; border-radius: 30px;
+            padding: 10px 18px; border-radius: 30px;
             display: flex; align-items: center; gap: 10px;
             cursor: pointer; color: var(--accent-gold);
-            font-size: 0.8rem; letter-spacing: 1px;
+            font-size: 0.8rem; letter-spacing: 1.5px;
             transition: all 0.3s ease;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.45);
         }
 
-        .music-control:hover { transform: scale(1.05); border-color: var(--accent-gold); }
+        .music-control:hover { transform: scale(1.05); border-color: var(--accent-rose); }
 
         .music-bars { display: flex; align-items: flex-end; height: 14px; gap: 2px; }
         .music-bars span {
-            width: 3px; background: var(--accent-gold); border-radius: 2px;
+            width: 3px; background: var(--accent-rose); border-radius: 2px;
             animation: soundBar 0.8s infinite alternate ease-in-out;
         }
         .music-bars.paused span { animation: none; height: 4px !important; }
@@ -68,7 +69,7 @@
         .screen {
             display: none; min-height: 100vh; width: 100%;
             flex-direction: column; justify-content: center; align-items: center;
-            text-align: center; padding: 40px 20px;
+            text-align: center; padding: 45px 20px;
             position: relative; z-index: 2;
             animation: fadeIn 0.9s ease forwards;
         }
@@ -80,78 +81,80 @@
         }
 
         .top-tag {
-            font-size: 0.75rem; letter-spacing: 4px; text-transform: uppercase;
-            color: var(--accent-gold); margin-bottom: 12px; font-weight: 500;
+            font-size: 0.78rem; letter-spacing: 4px; text-transform: uppercase;
+            color: var(--accent-rose); margin-bottom: 12px; font-weight: 600;
         }
 
         .main-title {
             font-family: 'Cormorant Garamond', serif;
             font-size: clamp(2.6rem, 6vw, 4.5rem);
             font-weight: 700; line-height: 1.1; margin-bottom: 14px;
-            text-shadow: 0 4px 25px rgba(243, 198, 119, 0.2);
+            text-shadow: 0 4px 28px rgba(230, 126, 150, 0.35);
         }
 
         .subtitle {
             font-size: 0.95rem; color: var(--text-muted); font-weight: 300;
-            max-width: 520px; margin-bottom: 32px; line-height: 1.6;
+            max-width: 540px; margin-bottom: 32px; line-height: 1.6;
         }
 
         .btn-primary {
-            background: linear-gradient(135deg, rgba(243, 198, 119, 0.2), rgba(217, 138, 156, 0.25));
-            border: 1px solid var(--accent-gold); color: var(--text-main);
-            padding: 14px 32px; border-radius: 50px;
+            background: linear-gradient(135deg, rgba(230, 126, 150, 0.25), rgba(243, 198, 119, 0.22));
+            border: 1px solid var(--accent-rose); color: var(--text-main);
+            padding: 14px 34px; border-radius: 50px;
             font-family: 'Montserrat', sans-serif; font-size: 0.8rem;
             font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase;
             cursor: pointer; transition: all 0.35s ease;
-            box-shadow: 0 0 20px rgba(243, 198, 119, 0.15); margin-top: 20px;
+            box-shadow: 0 0 22px rgba(230, 126, 150, 0.25); margin-top: 20px;
         }
         .btn-primary:hover {
-            background: var(--accent-gold); color: #140f12;
-            box-shadow: 0 0 30px rgba(243, 198, 119, 0.45); transform: translateY(-2px);
+            background: var(--accent-rose); color: #160c11;
+            box-shadow: 0 0 32px rgba(230, 126, 150, 0.55); transform: translateY(-2px);
         }
 
+        /* Cuenta regresiva */
         .countdown-grid {
             display: flex; gap: 16px; justify-content: center;
             flex-wrap: wrap; margin-bottom: 24px;
         }
         .time-box {
             background: var(--card-bg); border: 1px solid var(--border-light);
-            border-radius: 16px; padding: 20px 24px; min-width: 95px;
-            backdrop-filter: blur(10px); box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+            border-radius: 16px; padding: 20px 24px; min-width: 98px;
+            backdrop-filter: blur(10px); box-shadow: 0 10px 30px rgba(0,0,0,0.4);
         }
         .time-value {
-            font-family: 'Cormorant Garamond', serif; font-size: 2.8rem;
+            font-family: 'Cormorant Garamond', serif; font-size: 2.9rem;
             font-weight: 700; color: var(--accent-gold); line-height: 1;
         }
         .time-label {
             font-size: 0.65rem; letter-spacing: 2px; color: var(--text-muted);
             margin-top: 8px; text-transform: uppercase;
         }
-        .status-note { font-size: 0.85rem; color: var(--accent-gold); margin-bottom: 6px; }
+        .status-note { font-size: 0.9rem; color: var(--accent-gold); margin-bottom: 6px; }
 
+        /* Caja de regalo */
         .gift-container { cursor: pointer; margin: 30px 0; position: relative; transition: transform 0.3s ease; }
         .gift-container:hover { transform: scale(1.06); }
         .gift-box {
-            width: 130px; height: 110px;
-            background: linear-gradient(135deg, #e09f5a, #c77d3b);
+            width: 135px; height: 112px;
+            background: linear-gradient(135deg, #d95d7a, #9e324d);
             border-radius: 8px; position: relative; margin: 0 auto;
-            box-shadow: 0 15px 40px rgba(243, 198, 119, 0.3);
+            box-shadow: 0 15px 40px rgba(230, 126, 150, 0.4);
             animation: floatGift 2.5s infinite ease-in-out;
         }
         .gift-box::before {
             content: ''; position: absolute; width: 24px; height: 100%;
-            background: #fff3d6; left: 50%; transform: translateX(-50%);
+            background: #ffe0e6; left: 50%; transform: translateX(-50%);
         }
         .gift-lid {
-            width: 146px; height: 30px;
-            background: linear-gradient(135deg, #f3c677, #d69649);
+            width: 151px; height: 30px;
+            background: linear-gradient(135deg, #f07f99, #bd4663);
             border-radius: 6px; position: absolute; top: -22px; left: -8px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.35);
             transition: all 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55);
         }
         .gift-lid::before {
             content: ''; position: absolute; width: 24px; height: 100%;
-            background: #fff3d6; left: 50%; transform: translateX(-50%);
+            background: #ffe0e6; left: 50%; transform: translateX(-50%);
         }
         .gift-bow {
             position: absolute; top: -42px; left: 50%; transform: translateX(-50%);
@@ -161,13 +164,14 @@
         .gift-container.opened .gift-bow { transform: translate(-50%, -70px) scale(1.3); opacity: 0; }
         @keyframes floatGift { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 
+        /* Fotos flotantes bienvenida */
         .floating-polaroids {
             position: absolute; top: 0; left: 0; width: 100%; height: 100%;
             pointer-events: none; overflow: hidden; z-index: -1;
         }
         .mini-polaroid {
             position: absolute; background: #fff; padding: 6px 6px 18px 6px;
-            border-radius: 4px; box-shadow: 0 8px 25px rgba(0,0,0,0.45);
+            border-radius: 4px; box-shadow: 0 8px 25px rgba(0,0,0,0.5);
             width: 115px; opacity: 0.78; animation: drift 6s infinite alternate ease-in-out;
         }
         .mini-polaroid img { width: 100%; height: 105px; object-fit: cover; display: block; }
@@ -182,44 +186,47 @@
             100% { transform: translateY(-12px) rotate(calc(var(--rot, -5deg) + 4deg)); }
         }
 
+        /* Carta */
         .letter-box {
             background: var(--card-bg); border: 1px solid var(--border-light);
-            border-radius: 18px; padding: 32px; max-width: 680px; width: 100%;
+            border-radius: 18px; padding: 34px; max-width: 690px; width: 100%;
             text-align: left; backdrop-filter: blur(12px);
-            box-shadow: 0 15px 40px rgba(0,0,0,0.45); min-height: 320px;
+            box-shadow: 0 15px 45px rgba(0,0,0,0.5); min-height: 330px;
         }
         .letter-header {
-            font-size: 0.85rem; letter-spacing: 2px; color: var(--accent-gold);
+            font-size: 0.85rem; letter-spacing: 2px; color: var(--accent-rose);
             font-weight: 600; margin-bottom: 18px;
-            border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px;
         }
-        .letter-content { font-size: 0.95rem; line-height: 1.8; color: #f2e8eb; white-space: pre-line; }
+        .letter-content { font-size: 0.96rem; line-height: 1.85; color: #f8ebef; white-space: pre-line; }
         .cursor-blink {
-            display: inline-block; width: 2px; height: 1em; background: var(--accent-gold);
+            display: inline-block; width: 2px; height: 1em; background: var(--accent-rose);
             animation: blink 0.8s infinite; vertical-align: middle;
         }
         @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
 
+        /* Galería de 13 fotos */
         .memories-grid {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-            gap: 24px; max-width: 980px; width: 100%; margin: 15px 0 30px 0;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+            gap: 22px; max-width: 1120px; width: 100%; margin: 15px 0 30px 0;
         }
         .polaroid-card {
-            background: #fdfbf7; padding: 12px 12px 32px 12px; border-radius: 4px;
+            background: #fffaf8; padding: 10px 10px 28px 10px; border-radius: 4px;
             box-shadow: 0 12px 30px rgba(0,0,0,0.5); transition: all 0.35s ease; cursor: pointer;
         }
-        .polaroid-card:nth-child(odd) { transform: rotate(-2.5deg); }
-        .polaroid-card:nth-child(even) { transform: rotate(2.5deg); }
+        .polaroid-card:nth-child(odd) { transform: rotate(-2.2deg); }
+        .polaroid-card:nth-child(even) { transform: rotate(2.2deg); }
         .polaroid-card:hover {
             transform: scale(1.07) rotate(0deg); z-index: 10;
-            box-shadow: 0 20px 45px rgba(243, 198, 119, 0.25);
+            box-shadow: 0 20px 45px rgba(230, 126, 150, 0.35);
         }
-        .polaroid-card img { width: 100%; height: 230px; object-fit: cover; display: block; border-radius: 2px; }
+        .polaroid-card img { width: 100%; height: 220px; object-fit: cover; display: block; border-radius: 2px; }
         .polaroid-caption {
-            color: #3a2e32; font-family: 'Cormorant Garamond', serif;
+            color: #4a2330; font-family: 'Cormorant Garamond', serif;
             font-size: 1.05rem; font-weight: 700; margin-top: 10px;
         }
 
+        /* Video */
         .video-wrapper {
             background: var(--card-bg); border: 1px solid var(--border-light);
             border-radius: 18px; padding: 14px; max-width: 720px; width: 100%;
@@ -227,13 +234,14 @@
         }
         .video-wrapper video { width: 100%; border-radius: 12px; max-height: 440px; background: #000; display: block; }
 
+        /* Deseos */
         .wishes-card {
             background: var(--card-bg); border: 1px solid var(--border-light);
-            border-radius: 20px; padding: 40px 32px; max-width: 640px; width: 100%;
-            backdrop-filter: blur(12px); box-shadow: 0 15px 45px rgba(0,0,0,0.45);
+            border-radius: 20px; padding: 40px 32px; max-width: 650px; width: 100%;
+            backdrop-filter: blur(12px); box-shadow: 0 15px 45px rgba(0,0,0,0.5);
         }
-        .wishes-sub { color: var(--accent-gold); font-size: 0.9rem; margin-bottom: 20px; font-weight: 500; }
-        .wishes-text { font-size: 0.98rem; line-height: 1.85; color: #f2e8eb; margin-bottom: 10px; }
+        .wishes-sub { color: var(--accent-rose); font-size: 0.95rem; margin-bottom: 20px; font-weight: 600; }
+        .wishes-text { font-size: 0.98rem; line-height: 1.85; color: #f8ebef; margin-bottom: 10px; }
 
         .rotating-title { min-height: 85px; display: flex; align-items: center; justify-content: center; }
         .closing-note { font-size: 1.05rem; color: var(--text-muted); margin: 10px 0 25px 0; }
@@ -263,11 +271,11 @@
         <span id="music-text">MÚSICA</span>
     </div>
 
-    <!-- PANTALLA 1 -->
+    <!-- PANTALLA 1: CUENTA REGRESIVA AL 08/12/2027 10:00 AM -->
     <section class="screen active" id="screen-1">
-        <div class="top-tag">LLEGÓ TU DÍA</div>
-        <h1 class="main-title">Tu Día Especial llegó</h1>
-        <p class="subtitle">Algo hermoso te está esperando</p>
+        <div class="top-tag">PARA MARICARMEN ❤️</div>
+        <h1 class="main-title">Tu Próximo Gran Día</h1>
+        <p class="subtitle">Contando cada segundo con mucho cariño hasta tu cumpleaños</p>
 
         <div class="countdown-grid">
             <div class="time-box">
@@ -288,19 +296,19 @@
             </div>
         </div>
 
-        <p class="status-note" id="clock-status">✨ ¡Hoy es tu día especial! Celebrando desde las 10:00 AM ✨</p>
+        <p class="status-note" id="clock-status">✨ Rumbo al 08 de Diciembre de 2027 a las 10:00 AM ✨</p>
         <button class="btn-primary" onclick="startExperience()">ABRE TU REGALO</button>
     </section>
 
     <!-- PANTALLA 2 -->
     <section class="screen" id="screen-2">
-        <div class="top-tag">HAY ALGO PARA TI</div>
+        <div class="top-tag">HAY ALGO HECHO CON CARIÑO PARA TI</div>
         <div class="gift-container" id="gift-box" onclick="openGift()">
             <div class="gift-bow">🎀</div>
             <div class="gift-lid"></div>
             <div class="gift-box"></div>
         </div>
-        <p class="subtitle" style="margin-top: 15px;">Haz clic para abrir el regalo</p>
+        <p class="subtitle" style="margin-top: 15px;">Haz clic para abrir el regalo, Maricarmen</p>
     </section>
 
     <!-- PANTALLA 3 -->
@@ -308,15 +316,15 @@
         <div class="floating-polaroids">
             <div class="mini-polaroid mp-1"><img src="foto2.jpg" alt="Recuerdo"></div>
             <div class="mini-polaroid mp-2"><img src="foto6.jpg" alt="Recuerdo"></div>
-            <div class="mini-polaroid mp-3"><img src="foto1.jpg" alt="Recuerdo"></div>
+            <div class="mini-polaroid mp-3"><img src="foto10.jpg" alt="Recuerdo"></div>
             <div class="mini-polaroid mp-4"><img src="foto5.jpg" alt="Recuerdo"></div>
-            <div class="mini-polaroid mp-5"><img src="foto8.jpg" alt="Recuerdo"></div>
+            <div class="mini-polaroid mp-5"><img src="foto12.jpg" alt="Recuerdo"></div>
             <div class="mini-polaroid mp-6"><img src="foto4.jpg" alt="Recuerdo"></div>
         </div>
 
         <div class="top-tag">UNA CARTA PARA TI</div>
-        <h1 class="main-title">Tu Día Especial</h1>
-        <p class="subtitle">Creado con cariño, solo para ti</p>
+        <h1 class="main-title">Maricarmen</h1>
+        <p class="subtitle">Creado con todo mi cariño, solo para ti ❤️</p>
         <button class="btn-primary" onclick="goToLetter()">LEER MI CARTA</button>
     </section>
 
@@ -324,26 +332,71 @@
     <section class="screen" id="screen-4">
         <h1 class="main-title" style="margin-bottom: 24px;">Feliz Cumpleaños</h1>
         <div class="letter-box">
-            <div class="letter-header">FELIZ CUMPLEAÑOS CHIQUITA ✨</div>
+            <div class="letter-header">PARA MI QUERIDA MARICARMEN ❤️</div>
             <div class="letter-content" id="typed-letter"></div>
         </div>
         <button class="btn-primary" id="btn-to-memories" style="display: none;" onclick="goToScreen(5)">NUESTROS RECUERDOS</button>
     </section>
 
-    <!-- PANTALLA 5 -->
+    <!-- PANTALLA 5: 13 RECUERDOS -->
     <section class="screen" id="screen-5">
         <h1 class="main-title">Nuestros Recuerdos</h1>
-        <p class="subtitle">Cada momento capturado</p>
+        <p class="subtitle">Cada momento contigo vale oro ❤️</p>
 
         <div class="memories-grid">
-            <div class="polaroid-card"><img src="foto1.jpg" alt="Recuerdo 1"><div class="polaroid-caption">Partida épica 🎮</div></div>
-            <div class="polaroid-card"><img src="foto2.jpg" alt="Recuerdo 2"><div class="polaroid-caption">Buenas risas y comida</div></div>
-            <div class="polaroid-card"><img src="foto3.jpg" alt="Recuerdo 3"><div class="polaroid-caption">Tarde de juegos</div></div>
-            <div class="polaroid-card"><img src="foto4.jpg" alt="Recuerdo 4"><div class="polaroid-caption">¡Happy Birthday! 🎂</div></div>
-            <div class="polaroid-card"><img src="foto5.jpg" alt="Recuerdo 5"><div class="polaroid-caption">Almuerzo genial</div></div>
-            <div class="polaroid-card"><img src="foto6.jpg" alt="Recuerdo 6"><div class="polaroid-caption">Eres mi rayito de sol ☀️</div></div>
-            <div class="polaroid-card"><img src="foto7.jpg" alt="Recuerdo 7"><div class="polaroid-caption">Momentos únicos</div></div>
-            <div class="polaroid-card"><img src="foto8.jpg" alt="Recuerdo 8"><div class="polaroid-caption">Esa sonrisa ✨</div></div>
+            <div class="polaroid-card">
+                <img src="foto1.jpg" alt="Partida épica">
+                <div class="polaroid-caption">Partida épica 🎮</div>
+            </div>
+            <div class="polaroid-card">
+                <img src="foto2.jpg" alt="Buenas risas y comida">
+                <div class="polaroid-caption">Buenas risas y comida</div>
+            </div>
+            <div class="polaroid-card">
+                <img src="foto3.jpg" alt="Tarde de juegos">
+                <div class="polaroid-caption">Tarde de juegos</div>
+            </div>
+            <div class="polaroid-card">
+                <img src="foto4.jpg" alt="Happy Birthday">
+                <div class="polaroid-caption">¡Happy Birthday! 🎂</div>
+            </div>
+            <div class="polaroid-card">
+                <img src="foto5.jpg" alt="Almuerzo genial">
+                <div class="polaroid-caption">Almuerzo genial</div>
+            </div>
+            <div class="polaroid-card">
+                <img src="foto6.jpg" alt="Eres mi rayito de sol">
+                <div class="polaroid-caption">Eres mi rayito de sol ☀️</div>
+            </div>
+            <div class="polaroid-card">
+                <img src="foto7.jpg" alt="Momentos únicos">
+                <div class="polaroid-caption">Momentos únicos</div>
+            </div>
+            <div class="polaroid-card">
+                <img src="foto8.jpg" alt="Esa sonrisa">
+                <div class="polaroid-caption">Esa sonrisa ✨</div>
+            </div>
+            <!-- 5 NUEVAS IMÁGENES -->
+            <div class="polaroid-card">
+                <img src="foto9.jpg" alt="Regalo de vaso Doctor Doom">
+                <div class="polaroid-caption">Regalo de vaso Doctor Doom 🍿</div>
+            </div>
+            <div class="polaroid-card">
+                <img src="foto10.jpg" alt="Nuestro primer cine juntos">
+                <div class="polaroid-caption">Nuestro primer cine juntos 🎬</div>
+            </div>
+            <div class="polaroid-card">
+                <img src="foto11.jpg" alt="Cuando vi tu tatuaje">
+                <div class="polaroid-caption">Cuando te vi tu tatuaje ✨</div>
+            </div>
+            <div class="polaroid-card">
+                <img src="foto12.jpg" alt="Jojo encendido del árbol">
+                <div class="polaroid-caption">Jojo encendido del árbol 🎄</div>
+            </div>
+            <div class="polaroid-card">
+                <img src="foto13.jpg" alt="El susto del carro (canasta)">
+                <div class="polaroid-caption">El susto del carro (canasta) 😂</div>
+            </div>
         </div>
 
         <button class="btn-primary" onclick="goToVideo()">VER VIDEO</button>
@@ -368,9 +421,9 @@
     <section class="screen" id="screen-7">
         <div class="wishes-card">
             <h1 class="main-title" style="font-size: 3rem;">Deseos de Cumpleaños</h1>
-            <div class="wishes-sub">Feliz Cumpleaños, chiquita ✨</div>
+            <div class="wishes-sub">Con todo mi cariño, Maricarmen ❤️</div>
             <p class="wishes-text">
-                Te deseo felicidad, buena salud, éxito y bendiciones infinitas en este nuevo capítulo de tu vida. Que todos tus sueños se hagan realidad, que tus días se llenen de alegría y que tu corazón siempre encuentre paz. Espero que este año te traiga todo lo que has estado esperando. Mantente feliz, saludable y sigue brillando.
+                Te deseo felicidad, buena salud, éxito y bendiciones infinitas en este nuevo capítulo de tu vida. Que todos tus sueños se hagan realidad, que tus días se llenen de alegría y que tu corazón siempre encuentre paz. Gracias por iluminar cada momento con tu forma de ser. Mantente feliz, saludable y sigue brillando siempre.
             </p>
             <button class="btn-primary" onclick="goToClosing()">UNA COSA MÁS</button>
         </div>
@@ -379,25 +432,25 @@
     <!-- PANTALLA 8 -->
     <section class="screen" id="screen-8">
         <div class="rotating-title">
-            <h1 class="main-title" id="closing-dynamic-text">Feliz Cumpleaños</h1>
+            <h1 class="main-title" id="closing-dynamic-text">Feliz Cumpleaños, Maricarmen</h1>
         </div>
-        <p class="closing-note">Espero que este pequeño detalle te guste</p>
+        <p class="closing-note">Espero que este detalle te haga sonreír tanto como tú me haces sonreír ❤️</p>
         <button class="btn-primary" onclick="replayAll()">VOLVER A VER DESDE EL INICIO</button>
     </section>
 
     <script>
-        /* 1. RELOJ EN VIVO */
+        /* 1. CUENTA REGRESIVA EXACTA AL 08/12/2027 10:00:00 AM */
         function updateBirthdayClock() {
+            const targetDate = new Date(2027, 11, 8, 10, 0, 0); // Mes 11 = Diciembre
             const now = new Date();
-            const birthTimeToday = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 10, 0, 0);
             const statusEl = document.getElementById('clock-status');
-            let diff = now - birthTimeToday;
+            let diff = targetDate - now;
 
-            if (diff < 0) {
-                diff = Math.abs(diff);
-                statusEl.textContent = "⏳ Faltan unos momentos para las 10:00 AM (tu hora de nacimiento)...";
+            if (diff <= 0) {
+                diff = 0;
+                statusEl.textContent = "🎉 ¡Llegó el día! ¡Feliz Cumpleaños, Maricarmen! ❤️";
             } else {
-                statusEl.textContent = "✨ ¡Hoy es tu día especial! Celebrando desde las 10:00 AM ✨";
+                statusEl.textContent = "✨ Rumbo al 08 de Diciembre de 2027 a las 10:00 AM ✨";
             }
 
             document.getElementById('days').textContent = String(Math.floor(diff / (1000 * 60 * 60 * 24))).padStart(2, '0');
@@ -430,11 +483,8 @@
         }
 
         function toggleMusic() {
-            if (audioEl.paused) {
-                playMusic();
-            } else {
-                pauseMusic();
-            }
+            if (audioEl.paused) playMusic();
+            else pauseMusic();
         }
 
         /* 3. NAVEGACIÓN */
@@ -456,11 +506,11 @@
 
         /* 4. CARTA */
         const letterParagraphs = [
-            "¡Feliz cumpleaños, chiquita! Hoy es un día muy especial para muchos, y para mí también.",
-            "Gracias por estar ahí, por tu amistad. Estoy muy agradecido de poder conocerte y tenerte hasta hoy.",
-            "En esta nueva etapa, te deseo todo lo mejor en tu vida. Que siempre tengas salud, larga vida, que todo se te facilite y que todos tus deseos se cumplan uno a uno.",
-            "Sigue siendo esa persona buena, amable y fuerte que eres hoy. Nunca olvides que siempre estoy aquí para ti en cualquier situación.",
-            "Una vez más, feliz cumpleaños mi chiquita. Que este día esté lleno de felicidad y que este año sea el mejor para ti."
+            "¡Feliz cumpleaños, Maricarmen! Hoy es un día muy especial para todos los que te quieren, y especialmente para mí.",
+            "Gracias por estar ahí, por tu cariño, por tu sonrisa y por cada momento bonito que hemos compartido. Estoy muy agradecido de poder conocerte y tenerte en mi vida.",
+            "En esta nueva etapa, te deseo todo lo mejor. Que siempre tengas salud, larga vida, que todo se te facilite y que todos tus deseos se cumplan uno a uno.",
+            "Sigue siendo esa persona buena, amable, valiente y hermosa que eres hoy. Nunca olvides que siempre estoy aquí para ti en cualquier situación.",
+            "Una vez más, feliz cumpleaños, chiquita. Que este día esté lleno de amor, felicidad y que este año sea el mejor para ti. ❤️"
         ];
         const fullLetterText = letterParagraphs.join("\n\n");
         let charIndex = 0;
@@ -499,7 +549,7 @@
         }
 
         /* 5. CIERRE */
-        const closingPhrases = ["Feliz Cumpleaños", "Con Todo Mi Cariño", "Siempre y Para Siempre"];
+        const closingPhrases = ["Feliz Cumpleaños, Maricarmen", "Con Todo Mi Cariño ❤️", "Siempre y Para Siempre"];
         let closingIndex = 0;
         let closingInterval;
 
@@ -526,7 +576,7 @@
             goToScreen(1);
         }
 
-        /* 6. PARTÍCULAS */
+        /* 6. PARTÍCULAS ROMÁNTICAS (CORAZONES Y DESTELLOS) */
         const canvas = document.getElementById('particles-canvas');
         const ctx = canvas.getContext('2d');
         let particles = [];
@@ -538,27 +588,41 @@
         window.addEventListener('resize', resizeCanvas);
         resizeCanvas();
 
-        for (let i = 0; i < 65; i++) {
+        for (let i = 0; i < 48; i++) {
             particles.push({
                 x: Math.random() * canvas.width,
                 y: Math.random() * canvas.height,
-                r: Math.random() * 2 + 0.6,
-                dx: (Math.random() - 0.5) * 0.3,
-                dy: -Math.random() * 0.4 - 0.1,
-                alpha: Math.random() * 0.7 + 0.2
+                size: Math.random() * 10 + 6,
+                dy: -Math.random() * 0.6 - 0.2,
+                dx: (Math.random() - 0.5) * 0.35,
+                alpha: Math.random() * 0.5 + 0.2,
+                isHeart: Math.random() > 0.35
             });
         }
 
         function animateParticles() {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
             particles.forEach(p => {
-                ctx.beginPath();
-                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-                ctx.fillStyle = `rgba(243, 198, 119, ${p.alpha})`;
-                ctx.fill();
+                ctx.save();
+                ctx.globalAlpha = p.alpha;
+                if (p.isHeart) {
+                    ctx.font = `${p.size}px serif`;
+                    ctx.fillStyle = '#e67e96';
+                    ctx.fillText('❤', p.x, p.y);
+                } else {
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size / 4, 0, Math.PI * 2);
+                    ctx.fillStyle = '#f5c6c6';
+                    ctx.fill();
+                }
+                ctx.restore();
+
                 p.x += p.dx;
                 p.y += p.dy;
-                if (p.y < 0) p.y = canvas.height;
+                if (p.y < -20) {
+                    p.y = canvas.height + 20;
+                    p.x = Math.random() * canvas.width;
+                }
                 if (p.x < 0) p.x = canvas.width;
                 if (p.x > canvas.width) p.x = 0;
             });
